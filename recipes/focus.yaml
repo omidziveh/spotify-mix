@@ -1,0 +1,14 @@
+# focus — steady, low vocals, no drama, no familiar singalongs
+name: focus
+about: low energy, instrumental-leaning, steady, deliberately unfamiliar
+size: 30
+order: steady
+include:
+  energy: [0.15, 0.55]
+exclude:
+  played_within_days: 3
+mix:
+  cold: 0.4
+  warm: 0.3
+  never: 0.3
+cooldown_days: 7

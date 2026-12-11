@@ -1,0 +1,17 @@
+# gym — high energy, no ballads, nothing you already played this week
+name: gym
+about: high energy, danceable, no Persian, nothing played in the last 10 days
+size: 40
+order: rise
+include:
+  energy: [0.68, 1.0]
+  danceability: [0.5, 1.0]
+exclude:
+  played_within_days: 10
+  language: [fa]
+  skip_rate_above: 0.5
+mix:
+  warm: 0.5
+  hot: 0.3
+  cold: 0.2
+cooldown_days: 14

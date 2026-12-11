@@ -1,0 +1,12 @@
+# discover — mostly unheard, spread across the artists you already trust
+name: discover
+about: two thirds never played, the rest cold; no heavy rotation
+size: 30
+order: wave
+exclude:
+  novelty: [hot]
+  played_within_days: 30
+mix:
+  never: 0.6
+  cold: 0.4
+cooldown_days: 30

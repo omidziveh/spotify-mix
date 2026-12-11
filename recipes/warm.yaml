@@ -1,0 +1,11 @@
+# warm — things you know, gently, in a shape that settles
+name: warm
+about: familiar only, warm or hot, gentle descent
+size: 25
+order: cool_down
+include:
+  energy: [0.2, 0.65]
+mix:
+  hot: 0.5
+  warm: 0.5
+cooldown_days: 5

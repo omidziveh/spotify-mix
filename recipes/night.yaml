@@ -1,0 +1,15 @@
+# night — dark, slow, late; nothing bright or bouncy
+name: night
+about: low valence, low energy, descending arc
+size: 25
+order: cool_down
+include:
+  energy: [0.0, 0.5]
+  valence: [0.0, 0.4]
+exclude:
+  skip_rate_above: 0.4
+mix:
+  warm: 0.4
+  cold: 0.4
+  hot: 0.2
+cooldown_days: 10

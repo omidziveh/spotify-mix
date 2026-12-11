@@ -1,0 +1,5 @@
+library pass: 0 keys joined to ids
+coverage: {"keys": 4247, "plays": 22991, "resolved": 639, "resolved_plays": 8300, "pct_keys": 15.0, "pct_plays": 36.1}
+  25/3608 resolved=24
+  50/3608 resolved=48
+  75/3608 resolved=73

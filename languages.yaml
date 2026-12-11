@@ -1,0 +1,21 @@
+# Artist -> language overrides.
+# The only axis a machine cannot honestly infer: script detection catches Persian names
+# written in Persian, but not "Hichkas" or "Zedbazi". Add names here as you meet them;
+# keys are matched case- and accent-insensitively, first artist only.
+fa:
+  - Hichkas
+  - Zedbazi
+  - Yas
+  - Mohsen Yeganeh
+  - Shadmehr Aghili
+  - Sirvan Khosravi
+  - Reza Sadeghi
+  - Alireza Ghorbani
+  - Homayoun Shajarian
+  - Mohsen Chavoshi
+  - Ehsan Khajeh Amiri
+  - Morteza Pashaei
+  - Ali Zand Vakili
+  - Behzad Leito
+  - Erfan
+en: []
