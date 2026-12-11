@@ -1,21 +1,34 @@
 # Artist -> language overrides.
-# The only axis a machine cannot honestly infer: script detection catches Persian names
-# written in Persian, but not "Hichkas" or "Zedbazi". Add names here as you meet them;
-# keys are matched case- and accent-insensitively, first artist only.
+#
+# The one axis a machine cannot infer honestly:
+#   - script detection catches Persian/French names written in their own script, not "Hichkas"
+#   - an artist is not a language: K/DA and Stray Kids record in both Korean and English,
+#     so anything genuinely mixed is left OUT rather than guessed at.
+#
+# Unlisted artists stay "unknown", meaning "not asserted": a recipe that filters on language
+# will not silently treat unknown as English. Matched case- and accent-insensitively, on the
+# first artist only.
 fa:
-  - Hichkas
-  - Zedbazi
-  - Yas
+  - Homayoun Shajarian
+  - Mohsen Chavoshi
   - Mohsen Yeganeh
   - Shadmehr Aghili
   - Sirvan Khosravi
   - Reza Sadeghi
   - Alireza Ghorbani
-  - Homayoun Shajarian
-  - Mohsen Chavoshi
   - Ehsan Khajeh Amiri
   - Morteza Pashaei
-  - Ali Zand Vakili
+  - Hichkas
+  - Zedbazi
+  - Yas
   - Behzad Leito
-  - Erfan
+fr:
+  - Angèle
+  - GIMS
+  - Kendji Girac
+  - Stromae
+  - Indila
+  - Suzane
+  - Jérémy Frerot
+  - Florina
 en: []

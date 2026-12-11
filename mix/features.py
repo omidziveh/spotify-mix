@@ -28,8 +28,10 @@ def _store(con, item: dict) -> bool:
 
 def fetch(con, limit: int | None = None, batch: int = 20, sleep: float = 0.15) -> dict:
     rows = con.execute(
-        "SELECT t.spotify_id FROM tracks t LEFT JOIN features f ON f.spotify_id=t.spotify_id "
-        "WHERE f.spotify_id IS NULL").fetchall()
+        "SELECT t.spotify_id, COALESCE(SUM(k.plays),0) p FROM tracks t "
+        "LEFT JOIN features f ON f.spotify_id=t.spotify_id "
+        "LEFT JOIN keys k ON k.spotify_id=t.spotify_id "
+        "WHERE f.spotify_id IS NULL GROUP BY t.spotify_id ORDER BY p DESC").fetchall()
     ids = [r["spotify_id"] for r in rows]
     if limit:
         ids = ids[:limit]
