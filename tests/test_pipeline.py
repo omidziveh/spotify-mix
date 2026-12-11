@@ -111,6 +111,18 @@ class OrderTests(unittest.TestCase):
         self.assertTrue(5 <= peak <= 8, energies)
         self.assertLess(energies[0], energies[-1])
 
+    def test_arc_is_monotone_around_the_peak(self):
+        # rank assignment must produce a real single peak, not a step at the split point
+        rows = [row(spotify_id=f"t{i}", energy=e, artist=f"a{i}") for i, e in enumerate(
+            [.28, .29, .29, .30, .30, .32, .34, .35, .36, .37, .37, .40, .41, .43, .45,
+             .45, .47, .48, .51, .53, .53, .54, .56, .59, .61, .61, .94, .93, .89, .87])]
+        out = order.apply_arc(rows, "rise_then_dip")
+        e = [r["energy"] for r in out]
+        peak = e.index(max(e))
+        self.assertTrue(0.55 * len(e) <= peak <= 0.75 * len(e), peak)
+        self.assertEqual(e[:peak + 1], sorted(e[:peak + 1]))
+        self.assertEqual(e[peak:], sorted(e[peak:], reverse=True))
+
     def test_artist_spread(self):
         rows = [row(spotify_id=f"t{i}", artist="same", energy=i / 5) for i in range(5)]
         rows.append(row(spotify_id="other", artist="other", energy=0.3))

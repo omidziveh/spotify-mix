@@ -18,7 +18,9 @@ def line(row: dict, *, max_tags: int = 2) -> str:
         bits.append(f"{row['tempo']:.0f} bpm")
     nov = row.get("novelty")
     if nov == "never":
-        bits.append("never played")
+        # honest wording: the export is a rolling ~12 months, so "no play in the window",
+        # not "you have never heard this"
+        bits.append("unplayed in export window")
     elif nov and row.get("days_ago") is not None:
         bits.append(f"{nov}, last played {row['days_ago']}d ago")
     elif nov:

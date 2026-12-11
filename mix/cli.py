@@ -76,6 +76,13 @@ def _count(it) -> dict:
     return out
 
 
+def _bucket(why: str) -> str:
+    """'played 20d ago' and 'played 3d ago' are the same reason; count them together."""
+    import re
+
+    return re.sub(r"\d+(?:\.\d+)?", "N", why)
+
+
 def cmd_recipes(a) -> None:
     for r in all_recipes():
         print(f"  {r.get('name', '?'):12} size={r.get('size', '?'):<4} "
@@ -111,7 +118,7 @@ def cmd_run(a) -> None:
     for s in report.get("shortfall") or []:
         print(f"  SHORT {s}")
     if dropped:
-        reasons = _count(d["why"].split(" ")[0] + " " + (d["why"].split(" ")[1] if len(d["why"].split(" ")) > 1 else "") for d in dropped)
+        reasons = _count(_bucket(d["why"]) for d in dropped)
         print(f"  dropped by: {reasons}")
 
     _hr(f"{len(shaped)} tracks")
@@ -119,13 +126,13 @@ def cmd_run(a) -> None:
         print(f"  {i:2}. {r['artist']} — {r['name']}")
         print(f"      {_reason(r)}")
 
-    if a.commit or not a.dry_run:
+    if a.dry_run or not a.commit:
+        print("\n(dry run — pass --commit to create it)")
+    else:
         client = spotify()
-        out = write.publish(client, con, shaped, recipe, name=a.name, commit=not a.dry_run)
+        out = write.publish(client, con, shaped, recipe, name=a.name, commit=True)
         _hr("playlist")
         print(json.dumps(out, indent=2, ensure_ascii=False))
-    else:
-        print("\n(dry run — pass --commit to create it)")
 
 
 def _reason(r: dict) -> str:

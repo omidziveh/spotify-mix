@@ -10,3 +10,19 @@ coverage: {"keys": 4247, "plays": 22991, "resolved": 639, "resolved_plays": 8300
   200/3608 resolved=196
   225/3608 resolved=221
   250/3608 resolved=246
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\omidz\spotify-mix\mix\cli.py", line 184, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "C:\Users\omidz\spotify-mix\mix\cli.py", line 180, in main
+    a.fn(a)
+  File "C:\Users\omidz\spotify-mix\mix\cli.py", line 36, in cmd_resolve
+    out = resolve.resolve_missing(con, limit=a.limit or None)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\omidz\spotify-mix\mix\resolve.py", line 86, in resolve_missing
+    upsert_track(con, spotify_id=pick["id"], name=pick.get("name") or title,
+  File "C:\Users\omidz\spotify-mix\mix\db.py", line 82, in upsert_track
+    con.execute(
+sqlite3.OperationalError: database is locked

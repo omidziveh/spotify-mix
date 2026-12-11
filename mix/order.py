@@ -1,5 +1,11 @@
-"""Sequencing: a playlist is a shape, not a bag. Arcs order by energy; artist spread keeps
-the same voice from stacking up back-to-back."""
+"""Sequencing: a playlist is a shape, not a bag.
+
+Arcs are assigned by RANK, not by sorting. The set of tracks is fixed, and each track is
+placed where the arc's target curve wants that energy. Sorting a bell of values and splitting
+it at 65% produces a visible step at the peak (the single loudest track jumps in from the end)
+and can drop the tail below where the list started; matching ranks to a curve climbs and falls
+smoothly through the same tracks.
+"""
 from __future__ import annotations
 
 import random
@@ -14,11 +20,29 @@ ARCS = {
 }
 
 _DEFAULT = 0.5
+PEAK_AT = 0.65
 
 
 def _e(row: dict) -> float:
     v = row.get("energy")
     return _DEFAULT if v is None else float(v)
+
+
+def _curve(arc: str, n: int) -> list[float]:
+    """Target shape in POSITION order; higher means more energetic."""
+    if n <= 1:
+        return [0.0] * n
+    xs = [i / (n - 1) for i in range(n)]
+    if arc == "rise":
+        return xs
+    if arc == "cool_down":
+        return [1.0 - x for x in xs]
+    if arc == "rise_then_dip":
+        p = PEAK_AT
+        return [(x / p) if x <= p else 1.0 - (x - p) / (1.0 - p) for x in xs]
+    if arc == "wave":
+        return [1.0 if i % 2 == 0 else 0.0 for i in range(n)]
+    return [0.0] * n
 
 
 def _spread(tracks: list[dict], window: int = 7) -> list[dict]:
@@ -37,29 +61,15 @@ def _spread(tracks: list[dict], window: int = 7) -> list[dict]:
 
 def apply_arc(tracks: list[dict], arc: str | None, seed: int | None = None) -> list[dict]:
     t = list(tracks)
-    if arc in (None, "shuffle", "none"):
+    if not t:
+        return t
+    if arc in (None, "shuffle", "none", "steady") or arc not in ARCS:
         random.Random(seed).shuffle(t)
         return _spread(t)
-    if arc == "rise":
-        t.sort(key=_e)
-    elif arc == "cool_down":
-        t.sort(key=_e, reverse=True)
-    elif arc == "steady":
-        t.sort(key=_e)
-        mid = sorted(t, key=lambda r: abs(_e(r) - _DEFAULT))
-        t = mid
-    elif arc == "wave":
-        s = sorted(t, key=_e)
-        out = []
-        while s:
-            out.append(s.pop(0))
-            if s:
-                out.append(s.pop())
-        t = out
-    elif arc == "rise_then_dip":
-        s = sorted(t, key=_e)
-        k = max(1, round(len(s) * 0.65))
-        t = s[:k] + list(reversed(s[k:]))
-    else:
-        t.sort(key=_e)
-    return _spread(t)
+
+    curve = _curve(arc, len(t))
+    positions = sorted(range(len(t)), key=lambda i: curve[i])
+    out: list[dict | None] = [None] * len(t)
+    for track, pos in zip(sorted(t, key=_e), positions):
+        out[pos] = track
+    return _spread([r for r in out if r is not None])

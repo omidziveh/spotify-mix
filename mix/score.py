@@ -134,10 +134,15 @@ def select(pool: list[dict], recipe: dict) -> tuple[list[dict], dict]:
     scored = sorted(((_score(r, inc, mix), r) for r in pool), key=lambda x: -x[0])
 
     chosen: list[dict] = []
-    report = {"shortfall": []}
+    report: dict = {"shortfall": []}
     if mix:
-        total_w = sum(mix.values()) or 1.0
-        quota = {k: round(size * v / total_w) for k, v in mix.items()}
+        # A mix entry is a FLOOR, not a share of the whole list: "at least 8 never played"
+        # must not turn into "all 40 never played" just because only one class was named.
+        total_w = sum(mix.values())
+        if total_w <= 1.0 + 1e-9:
+            quota = {k: min(size, round(size * v)) for k, v in mix.items()}
+        else:
+            quota = {k: round(size * v / total_w) for k, v in mix.items()}
         buckets = {k: [] for k in NOVELTY}
         for s, r in scored:
             buckets[r["novelty"]].append((s, r))
@@ -147,7 +152,10 @@ def select(pool: list[dict], recipe: dict) -> tuple[list[dict], dict]:
             if len(take) < want:
                 report["shortfall"].append(f"{cls}: wanted {want}, had {len(take)}")
         chosen_ids = {r["spotify_id"] for r in chosen}
-        for s, r in scored:
+        # the fill optimises fit only: the familiarity request was already satisfied by the
+        # quota, so the novelty bonus must not turn "at least 8" into "all of them"
+        fill = sorted(((_score(r, inc, {}), r) for r in pool), key=lambda x: -x[0])
+        for s, r in fill:
             if len(chosen) >= size:
                 break
             if r["spotify_id"] not in chosen_ids:
